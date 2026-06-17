@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jean Louis MAYEN — Agent SOS Recours — Marseille & Bouches-du-Rhône</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .page {
+      max-width: 720px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+    .header {
+      background: #1a3566;
+      padding: 2rem 2rem 2rem;
+      color: white;
+      border-radius: 20px 20px 0 0;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .logo-badge {
+      background: #c0392b;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.7px;
+    }
+    .agent-sep { color: rgba(255,255,255,0.3); }
+    .agent-label { color: rgba(255,255,255,0.7); font-size: 12px; letter-spacing: 0.5px; }
+    .header-main { display: flex; align-items: center; gap: 1.25rem; }
+    .avatar {
+      width: 68px; height: 68px;
+      border-radius: 50%;
+      background: #c0392b;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 600; color: white;
+      flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+    .header-info h1 { font-size: 22px; font-weight: 600; color: white; margin-bottom: 4px; }
+    .header-info .role { font-size: 14px; color: rgba(255,255,255,0.75); }
+    .header-info .zone { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+    .red-bar { background: #c0392b; height: 5px; }
+    .section { padding: 1.5rem 2rem; border-bottom: 1px solid #f0f0f0; }
+    .section:last-of-type { border-bottom: none; }
+    .section-title {
+      font-size: 11px; font-weight: 600; color: #888;
+      letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .intro-text { font-size: 15px; color: #333; line-height: 1.75; }
+    .intro-text strong { font-weight: 600; color: #1a3566; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill {
+      background: #e8edf5; color: #1a3566;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 13px; border-radius: 20px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .service-card {
+      background: #f8f9fb;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      border: 1px solid #eaeaea;
+    }
+    .service-card .icon { font-size: 22px; color: #1a3566; margin-bottom: 6px; }
+    .service-card .label { font-size: 13px; font-weight: 600; color: #222; }
+    .steps { display: flex; flex-direction: column; gap: 14px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #1a3566; color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; flex-shrink: 0; margin-top: 2px;
+    }
+    .step-title { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 2px; }
+    .step-desc { font-size: 13px; color: #666; line-height: 1.55; }
+    .gratuit-badge {
+      display: inline-block;
+      background: rgba(192,57,43,0.08);
+      color: #c0392b;
+      font-size: 12px; font-weight: 600;
+      padding: 4px 13px; border-radius: 20px;
+      border: 1px solid rgba(192,57,43,0.22);
+      margin-bottom: 12px;
+    }
+    .cta-block {
+      background: #1a3566;
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .cta-block p { font-size: 15px; color: rgba(255,255,255,0.9); line-height: 1.65; }
+    .cta-email {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #c0392b; color: white; text-decoration: none;
+      font-size: 14px; font-weight: 600;
+      padding: 11px 20px; border-radius: 20px;
+      width: fit-content; transition: background 0.2s;
+    }
+    .cta-email:hover { background: #a93226; }
+    .cta-email i { font-size: 17px; }
+    .footer {
+      background: #f8f9fb;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+      border-radius: 0 0 24px 24px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .footer span, .footer a { font-size: 12px; color: #999; text-decoration: none; }
+    .footer a:hover { color: #1a3566; }
+    .footer-sep { color: #ddd; }
+    @media (max-width: 500px) {
+      body { padding: 1rem 0.5rem; }
+      .section { padding: 1.2rem; }
+      .header { padding: 1.4rem 1.2rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="header">
+      <div class="logo-area">
+        <span class="logo-badge">SOS RECOURS</span>
+        <span class="agent-sep">|</span>
+        <span class="agent-label">Agent Commercial Agréé</span>
+      </div>
+      <div class="header-main">
+        <div class="avatar">JM</div>
+        <div class="header-info">
+          <h1>Jean Louis MAYEN</h1>
+          <div class="role">Expert en indemnisation de dommages corporels</div>
+          <div class="zone">
+            <i class="ti ti-map-pin" style="font-size:13px; margin-right:4px;"></i>
+            Bouches-du-Rhône — Marseille et sa région
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="red-bar"></div>
+
+    <div class="section">
+      <div class="section-title">Votre interlocuteur local</div>
+      <p class="intro-text">
+        Vous avez été victime d'un accident corporel ? Je suis <strong>Jean Louis MAYEN</strong>,
+        votre agent SOS Recours sur <strong>Marseille et les Bouches-du-Rhône</strong>.
+        Je vous accompagne personnellement pour obtenir une
+        <strong>indemnisation juste et complète</strong>, sans avance de frais de votre part.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Intervention locale</span>
+        <span class="pill">Accompagnement personnalisé</span>
+        <span class="pill">Sans avance de frais</span>
+        <span class="pill">Rémunération au résultat</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Types d'accidents pris en charge</div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon"><i class="ti ti-car"></i></div>
+          <div class="label">Accident de la route</div>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="ti ti-run"></i></div>
+          <div class="label">Accident de la vie</div>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="ti ti-stethoscope"></i></div>
+          <div class="label">Accident médical</div>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="ti ti-briefcase"></i></div>
+          <div class="label">Accident du travail</div>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="ti ti-ball-football"></i></div>
+          <div class="label">Accident de sport</div>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="ti ti-shield-exclamation"></i></div>
+          <div class="label">Agression</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Comment ça fonctionne</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Contactez-moi directement</div>
+            <div class="step-desc">Un simple email suffit. Je vous réponds rapidement pour une première évaluation gratuite de votre situation.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Étude gratuite de votre dossier</div>
+            <div class="step-desc">J'analyse votre situation personnellement et vous explique les démarches pour maximiser votre indemnisation.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Prise en charge complète</div>
+            <div class="step-desc">SOS Recours gère votre dossier de A à Z avec un réseau de médecins-experts indépendants. Rémunération uniquement au résultat.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="gratuit-badge">Étude 100% gratuite &amp; sans engagement</span>
+      <div class="cta-block">
+        <p>Vous avez subi un accident corporel ? Ne restez pas seul face à votre assurance. Contactez-moi directement.</p>
+        <p style="font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.6; margin-top: 6px;">
+          Conformément à l'agrément accordé par arrêté daté du 06/02/2001, modifié par un arrêté du 01/12/2003 du Garde des Sceaux, Ministre de la Justice et des Libertés, en application de l'article 60 de la loi du 31/12/1971, les experts SOS Recours sont des professionnels de la gestion de sinistres, de l'évaluation des risques et des préjudices corporels. Membre de l'Association professionnelle nationale des Experts d'assurés spécialisés en matière d'évaluation du Préjudice Corporel (A.E.C.), nous ne sommes ni des avocats, ni une association.
+        </p>
+        <a class="cta-email" href="mailto:JL.mayen@secours.com">
+          <i class="ti ti-mail"></i>
+          JL.mayen@secours.com
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Agent agréé SOS Recours</span>
+      <span class="footer-sep">·</span>
+      <a href="https://www.sos-recours.com" target="_blank">www.sos-recours.com</a>
+      <span class="footer-sep">·</span>
+      <span>Marseille &amp; Bouches-du-Rhône</span>
+    </div>
+
+  </div>
+</body>
+</html>
